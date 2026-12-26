@@ -469,6 +469,10 @@
     .nav.scrolled .nav-links a { color:#242322; }
     .nav-logo { white-space:nowrap; }
     @media (max-width:1180px) { .nav .nav-cta-desktop { display:none !important; } }
+    html { scroll-behavior:auto; }
+    .page-fade { position:fixed; inset:0; background:#fdfbfa; opacity:0; pointer-events:none; z-index:90; transition:opacity .22s ease; }
+    .page-fade.on { opacity:1; }
+    @media (prefers-reduced-motion:reduce) { .page-fade { transition:none; } }
   </style>
 </head>
 <body>
@@ -1133,6 +1137,27 @@
       btn.disabled = false;
     }
   }
+</script>
+<div class="page-fade" id="pageFade" aria-hidden="true"></div>
+<script>
+  // Fade to the chosen section instead of scrolling through the page
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const target = document.querySelector(a.getAttribute('href') === '#' ? '#top' : a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault(); e.stopPropagation();
+    closeNav();
+    if (a.dataset.reason) { reason.value = a.dataset.reason; showTrip(); }
+    const fade = document.getElementById('pageFade');
+    fade.classList.add('on');
+    setTimeout(() => {
+      const top = target.getBoundingClientRect().top + window.scrollY - document.getElementById('nav').offsetHeight;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+      history.replaceState(null, '', '#' + target.id);
+      requestAnimationFrame(() => fade.classList.remove('on'));
+    }, 230);
+  }, true);
 </script>
 </body>
 </html>

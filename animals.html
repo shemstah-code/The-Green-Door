@@ -175,6 +175,10 @@
     .nav.scrolled .nav-links a { color:#242322; }
     .nav-logo { white-space:nowrap; }
     @media (max-width:1180px) { .nav .nav-cta-desktop { display:none !important; } }
+    html { scroll-behavior:auto; }
+    .page-fade { position:fixed; inset:0; background:#fdfbfa; opacity:0; pointer-events:none; z-index:90; transition:opacity .22s ease; }
+    .page-fade.on { opacity:1; }
+    @media (prefers-reduced-motion:reduce) { .page-fade { transition:none; } }
   </style>
 </head>
 <body>

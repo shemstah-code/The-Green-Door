@@ -495,9 +495,11 @@
     }
     /* Breathing room under the header: about two lines */
     .hero { padding-top:152px !important; }
-    @media (min-width:901px) { .hero { padding-top:177px !important; } }
+    @media (min-width:901px) { .hero { padding-top:198px !important; } }
     @media (min-width:901px) and (max-width:1023px) { .nav-links li + li::before { padding:0 7px !important; } }
     .disaster.donate-panel { padding:clamp(28px,5vw,56px) clamp(18px,4vw,48px); border-radius:24px; margin-bottom:64px; }
+    /* Donate button, two sizes up */
+    .nav .nav-cta-desktop, .btn[href="#donate"] { font-size:1.45rem !important; padding:16px 40px !important; min-height:66px; }
   </style>
 </head>
 <body>

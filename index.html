@@ -496,6 +496,7 @@
     /* Breathing room under the header: about two lines */
     .hero { padding-top:152px !important; }
     @media (min-width:901px) { .hero { padding-top:177px !important; } }
+    @media (min-width:901px) and (max-width:1023px) { .nav-links li + li::before { padding:0 7px !important; } }
   </style>
 </head>
 <body>
@@ -518,9 +519,9 @@
       <li><a href="#cab">Pet cab &amp; delivery</a></li>
       <li><a href="#missing">Lost &amp; found</a></li>
       <li><a href="#mellissa">Mellissa</a></li>
-      <li><a href="#chews">Chews</a></li>
+      <li><a href="#chews">Chewable</a></li>
       <li><a href="#grooming">Grooming</a></li>
-      <li><a href="#help">Help out</a></li>
+      <li><a href="#help">Volunteer</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a href="#contact" class="btn btn-primary nav-cta nav-cta-desktop" data-reason="Donate or sponsor">Donate</a>
@@ -536,9 +537,9 @@
     <a href="#cab"      onclick="closeNav()">Pet cab &amp; delivery</a>
     <a href="#missing"  onclick="closeNav()">Lost &amp; found</a>
     <a href="#mellissa" onclick="closeNav()">Hurricane Mellissa</a>
-    <a href="#chews"    onclick="closeNav()">Chews</a>
+    <a href="#chews"    onclick="closeNav()">Chewable</a>
     <a href="#grooming" onclick="closeNav()">Grooming</a>
-    <a href="#help"     onclick="closeNav()">Help out</a>
+    <a href="#help"     onclick="closeNav()">Volunteer</a>
     <a href="#contact"  onclick="closeNav()">Contact</a>
     <a href="#contact" class="btn btn-green" style="margin-top:20px;justify-content:center;" data-reason="Donate or sponsor">Donate</a>
   </div>
@@ -1024,7 +1025,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <div class="footer-col-title">Help out</div>
+        <div class="footer-col-title">Volunteer</div>
         <ul>
           <li><a href="#contact" data-reason="Donate or sponsor">Donate</a></li>
           <li><a href="#help">Volunteer</a></li>

@@ -497,6 +497,7 @@
     .hero { padding-top:152px !important; }
     @media (min-width:901px) { .hero { padding-top:177px !important; } }
     @media (min-width:901px) and (max-width:1023px) { .nav-links li + li::before { padding:0 7px !important; } }
+    .disaster.donate-panel { padding:clamp(28px,5vw,56px) clamp(18px,4vw,48px); border-radius:24px; margin-bottom:64px; }
   </style>
 </head>
 <body>
@@ -518,13 +519,12 @@
       <li><a href="#rescue">Rescue</a></li>
       <li><a href="#cab">Pet cab &amp; delivery</a></li>
       <li><a href="#missing">Lost &amp; found</a></li>
-      <li><a href="#mellissa">Mellissa</a></li>
       <li><a href="#chews">Chewable</a></li>
       <li><a href="#grooming">Grooming</a></li>
       <li><a href="#help">Volunteer</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="#contact" class="btn btn-primary nav-cta nav-cta-desktop" data-reason="Donate or sponsor">Donate</a>
+    <a href="#donate" class="btn btn-primary nav-cta nav-cta-desktop">Donate</a>
     <button type="button" class="nav-hamburger" id="hamburger" onclick="openNav()">☰ Menu</button>
   </div>
 </nav>
@@ -536,12 +536,11 @@
     <a href="#rescue"   onclick="closeNav()">Rescue</a>
     <a href="#cab"      onclick="closeNav()">Pet cab &amp; delivery</a>
     <a href="#missing"  onclick="closeNav()">Lost &amp; found</a>
-    <a href="#mellissa" onclick="closeNav()">Hurricane Mellissa</a>
     <a href="#chews"    onclick="closeNav()">Chewable</a>
     <a href="#grooming" onclick="closeNav()">Grooming</a>
     <a href="#help"     onclick="closeNav()">Volunteer</a>
     <a href="#contact"  onclick="closeNav()">Contact</a>
-    <a href="#contact" class="btn btn-green" style="margin-top:20px;justify-content:center;" data-reason="Donate or sponsor">Donate</a>
+    <a href="#donate" class="btn btn-green" style="margin-top:20px;justify-content:center;">Donate</a>
   </div>
 </div>
 
@@ -736,45 +735,6 @@
   </div>
 </section>
 
-<!-- DISASTER RESPONSE -->
-<section class="disaster" id="mellissa">
-  <div class="container">
-    <div class="disaster-inner">
-      <div class="fade-up">
-        <div class="disaster-badge">Priority · Dogs + cats first</div>
-        <h2 class="disaster-title">After Hurricane Mellissa, every dog and cat needs a safe next step.</h2>
-        <p class="disaster-body">Storms separate animals from homes, medicine, food, and the people who know them. The Green Door Jamaica is building a recovery push to rehome displaced pets, vaccinate at-risk animals, and spay or neuter dogs and cats so the crisis does not become a second wave of suffering.</p>
-        <div class="disaster-actions">
-          <a href="#help"    class="btn btn-primary">Help the recovery push</a>
-          <a href="#contact" class="btn btn-outline-dark">Report an animal in need</a>
-        </div>
-      </div>
-      <div class="disaster-grid fade-up">
-        <div class="d-card">
-          <div class="d-icon">🏠</div>
-          <div class="d-title">Rehome</div>
-          <div class="d-desc">Match displaced animals with foster homes, adopters, or safe temporary care.</div>
-        </div>
-        <div class="d-card">
-          <div class="d-icon">💉</div>
-          <div class="d-title">Vaccinate</div>
-          <div class="d-desc">Coordinate core vaccines and vet checks for dogs and cats exposed after the storm.</div>
-        </div>
-        <div class="d-card">
-          <div class="d-icon">✚</div>
-          <div class="d-title">Spay + neuter</div>
-          <div class="d-desc">Prevent accidental litters while families, shelters, and communities recover.</div>
-        </div>
-        <div class="d-card">
-          <div class="d-icon">🥣</div>
-          <div class="d-title">Feed + comfort</div>
-          <div class="d-desc">Provide food, chews, grooming, and calm handling so frightened animals can decompress.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- CHEWS -->
 <section class="section section-alt" data-bg="#f3f0ec" id="chews">
   <div class="container">
@@ -869,9 +829,44 @@
 </section>
 
 <!-- WAYS TO HELP -->
-<section class="section section-alt" data-bg="#f3f0ec" id="help">
+<section class="section section-alt" data-bg="#f3f0ec" id="donate">
   <div class="container">
-    <div class="section-header fade-up">
+    <div class="disaster donate-panel">
+    <div class="disaster-inner">
+      <div class="fade-up">
+        <div class="disaster-badge">Priority · Dogs + cats first</div>
+        <h2 class="disaster-title">After Hurricane Mellissa, every dog and cat needs a safe next step.</h2>
+        <p class="disaster-body">Storms separate animals from homes, medicine, food, and the people who know them. The Green Door Jamaica is building a recovery push to rehome displaced pets, vaccinate at-risk animals, and spay or neuter dogs and cats so the crisis does not become a second wave of suffering.</p>
+        <div class="disaster-actions">
+          <a href="#contact" class="btn btn-primary" data-reason="Donate or sponsor">Donate to the recovery</a>
+          <a href="#contact" class="btn btn-outline-dark">Report an animal in need</a>
+        </div>
+      </div>
+      <div class="disaster-grid fade-up">
+        <div class="d-card">
+          <div class="d-icon">🏠</div>
+          <div class="d-title">Rehome</div>
+          <div class="d-desc">Match displaced animals with foster homes, adopters, or safe temporary care.</div>
+        </div>
+        <div class="d-card">
+          <div class="d-icon">💉</div>
+          <div class="d-title">Vaccinate</div>
+          <div class="d-desc">Coordinate core vaccines and vet checks for dogs and cats exposed after the storm.</div>
+        </div>
+        <div class="d-card">
+          <div class="d-icon">✚</div>
+          <div class="d-title">Spay + neuter</div>
+          <div class="d-desc">Prevent accidental litters while families, shelters, and communities recover.</div>
+        </div>
+        <div class="d-card">
+          <div class="d-icon">🥣</div>
+          <div class="d-title">Feed + comfort</div>
+          <div class="d-desc">Provide food, chews, grooming, and calm handling so frightened animals can decompress.</div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="section-header fade-up" id="help">
       <div class="section-label">Ways to help</div>
       <h2 class="section-title">There's more than one way to open the door.</h2>
       <p class="section-sub">Adopt, sponsor, volunteer, or just spread the word — every bit keeps the rescue going.</p>
@@ -1008,7 +1003,6 @@
         <div class="footer-col-title">Rescue</div>
         <ul>
           <li><a href="#rescue">About the rescue</a></li>
-          <li><a href="#mellissa">Hurricane Mellissa</a></li>
           <li><a href="#help">Adopt</a></li>
           <li><a href="#help">Foster</a></li>
           <li><a href="#cab">Pet cab &amp; delivery</a></li>

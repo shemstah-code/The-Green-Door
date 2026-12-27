@@ -495,11 +495,30 @@
     }
     /* Breathing room under the header: about two lines */
     .hero { padding-top:152px !important; }
-    @media (min-width:901px) { .hero { padding-top:198px !important; } }
+    @media (min-width:901px) { .hero { padding-top:225px !important; } }
     @media (min-width:901px) and (max-width:1023px) { .nav-links li + li::before { padding:0 7px !important; } }
     .disaster.donate-panel { padding:clamp(28px,5vw,56px) clamp(18px,4vw,48px); border-radius:24px; margin-bottom:64px; }
     /* Donate button, two sizes up */
     .nav .nav-cta-desktop, .btn[href="#donate"] { font-size:1.45rem !important; padding:16px 40px !important; min-height:66px; }
+    /* Header rows: name on top, then links with Donate level with them */
+    @media (min-width:901px) {
+      .nav .nav-logo { order:1; flex-basis:100%; }
+      .nav .nav-links { order:2; flex:1 1 0; min-width:0; }
+      .nav .nav-cta-desktop { order:3; }
+    }
+    @media (min-width:901px) and (max-width:1180px) {
+      .nav .nav-links li a { font-size:.95rem !important; }
+      .nav-links li + li::before { padding:0 6px !important; }
+    }
+    .nav .nav-cta-desktop, .btn[href="#donate"] { font-size:1.75rem !important; padding:18px 48px !important; min-height:76px; }
+    @media (min-width:901px) and (max-width:1180px) { .nav .nav-cta-desktop { padding:14px 24px !important; } }
+    /* Breathe out on hover */
+    .btn, .nav-links a, .nav-hamburger { transition:transform .6s ease, background-color .2s, color .2s; }
+    .nav-links a { display:inline-block; }
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+      .btn:hover, .nav .nav-links li a:hover, .nav-hamburger:hover { animation:breathe-out 1.6s ease-in-out infinite; }
+    }
+    @keyframes breathe-out { 0%,100% { transform:scale(1); } 50% { transform:scale(1.1); } }
   </style>
 </head>
 <body>
@@ -553,8 +572,7 @@
     <h1>Every animal deserves a <em>green door</em> to walk through.</h1>
     <p class="hero-sub">We rescue, rehome and care for the island's dogs and cats — and keep them happy with natural chews, gentle grooming, and a whole lot of patience.</p>
     <div class="hero-actions">
-      <a href="#help"  class="btn btn-primary">Adopt or donate</a>
-      <a href="#cab" class="btn btn-outline">Pet cab &amp; delivery</a>
+      <a href="#rescue" class="btn btn-primary" data-scroll>Learn more</a>
     </div>
   </div>
   <div class="hero-scroll">
@@ -1225,7 +1243,7 @@
   // Fade to the chosen section instead of scrolling through the page
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
-    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!a || a.hasAttribute('data-scroll') || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const target = document.querySelector(a.getAttribute('href') === '#' ? '#top' : a.getAttribute('href'));
     if (!target) return;
     e.preventDefault(); e.stopPropagation();

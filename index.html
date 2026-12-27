@@ -944,6 +944,8 @@
           <div class="form-group"><label class="form-label" for="petName">Pet's name and description</label><input class="form-input" id="petName" type="text" name="pet" /></div>
           <div class="form-group"><label class="form-label" for="seenWhere">Where was the pet last seen or found?</label><input class="form-input" id="seenWhere" type="text" name="last_seen_place" /></div>
           <div class="form-group"><label class="form-label" for="seenWhen">When?</label><input class="form-input" id="seenWhen" type="text" name="last_seen_time" /></div>
+          <div class="form-group"><label class="form-label" for="photo">Add a photo of the pet (optional)</label><input class="form-input" id="photo" type="file" name="photo" accept="image/*" /></div>
+          <p class="form-hint" id="photoNote" hidden role="status"></p>
         </div>
         <div id="trip" hidden>
           <div class="form-group"><label class="form-label" id="fromLabel" for="f5">Pick-up address</label><input id="f5" class="form-input" type="text" name="pickup" /></div>
@@ -1159,16 +1161,28 @@
     btn.disabled = true;
     btn.style.background = '';
 
+    const data = new FormData(form);
+    const note = document.getElementById('photoNote');
+    note.hidden = true;
+    const photo = data.get('photo');
+    const hasPhoto = photo && photo.size > 0 && /lost|found/i.test(reason.value);
+    if (!hasPhoto) data.delete('photo');
+    const send = () => fetch('https://formspree.io/f/mnjrdrav', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+
     try {
-      const res = await fetch('https://formspree.io/f/mnjrdrav', {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      });
+      let res = await send();
+      let dropped = false;
+      // If the photo is refused, still deliver the report without it
+      if (!res.ok && hasPhoto) { data.delete('photo'); res = await send(); dropped = res.ok; }
       if (res.ok) {
         btn.textContent = 'Message sent ✓';
         btn.style.background = 'var(--green-dark)';
         form.reset(); showTrip();
+        if (dropped) {
+          document.getElementById('lost').hidden = false;
+          note.textContent = 'Your report was sent, but the photo did not go through. We will ask you for it when we contact you.';
+          note.hidden = false;
+        }
         setTimeout(() => {
           btn.textContent = 'Send message';
           btn.style.background = '';

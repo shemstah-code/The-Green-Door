@@ -461,14 +461,14 @@
       font:700 1.05rem 'DM Sans',sans-serif; color:#0c5218; min-height:48px; }
     .mobile-nav-drawer { overflow-y:auto; width:min(320px,100%); }
     .mobile-nav-close { background:none; border:none; font:700 1.1rem 'DM Sans',sans-serif; min-height:48px; }
-    @media (min-width:901px) and (max-width:1320px) { .nav-links, .nav-cta-desktop { display:none; } .nav-hamburger { display:flex; } }
+    @media (min-width:901px) and (max-width:900px) { .nav-links, .nav-cta-desktop { display:none; } .nav-hamburger { display:flex; } }
     @media (max-width:600px) { .service-card, .service-item { flex-direction:column; align-items:stretch; }
       .btn { width:100%; margin-left:0 !important; margin-top:10px; } }
     .hero h1 em, .hero-eyebrow, .hero-label, .disaster-badge { color:#ffd27a !important; }
     .nav:not(.scrolled) .nav-links a:not(.x) { color:#fff; }
     .nav.scrolled .nav-links a { color:#242322; }
     .nav-logo { white-space:nowrap; }
-    @media (max-width:1320px) { .nav .nav-cta-desktop { display:none !important; } }
+    @media (max-width:900px) { .nav .nav-cta-desktop { display:none !important; } }
     html { scroll-behavior:auto; }
     .page-fade { position:fixed; inset:0; background:#fdfbfa; opacity:0; pointer-events:none; z-index:90; transition:opacity .22s ease; }
     .page-fade.on { opacity:1; }
@@ -483,6 +483,16 @@
     .nav-links { margin-left:auto; }
     .nav-logo { font-size:clamp(1.3rem,6vw,1.75rem) !important; gap:10px; flex-shrink:0; }
     .nav-logo-paw { width:clamp(30px,8vw,42px); height:clamp(30px,8vw,42px); }
+    /* Menu links as sub-headings under the name */
+    @media (min-width:901px) {
+      .nav-inner { flex-wrap:wrap; row-gap:4px; padding-top:12px; padding-bottom:10px; }
+      .nav-cta-desktop { margin-left:auto; order:2; }
+      .nav .nav-links { order:3; flex-basis:100%; margin:0; gap:0; row-gap:2px; flex-wrap:wrap; }
+      .nav-links li { display:flex; align-items:center; }
+      .nav-links li + li::before { content:"|"; padding:0 12px; opacity:.45; }
+      .nav .nav-links li a { font-weight:600; }
+      .nav:not(.scrolled) .nav-links li::before { color:#fff; opacity:.65; }
+    }
   </style>
 </head>
 <body>

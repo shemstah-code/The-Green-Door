@@ -461,14 +461,14 @@
       font:700 1.05rem 'DM Sans',sans-serif; color:#0c5218; min-height:48px; }
     .mobile-nav-drawer { overflow-y:auto; width:min(320px,100%); }
     .mobile-nav-close { background:none; border:none; font:700 1.1rem 'DM Sans',sans-serif; min-height:48px; }
-    @media (min-width:901px) and (max-width:1180px) { .nav-links, .nav-cta-desktop { display:none; } .nav-hamburger { display:flex; } }
+    @media (min-width:901px) and (max-width:1320px) { .nav-links, .nav-cta-desktop { display:none; } .nav-hamburger { display:flex; } }
     @media (max-width:600px) { .service-card, .service-item { flex-direction:column; align-items:stretch; }
       .btn { width:100%; margin-left:0 !important; margin-top:10px; } }
     .hero h1 em, .hero-eyebrow, .hero-label, .disaster-badge { color:#ffd27a !important; }
     .nav:not(.scrolled) .nav-links a:not(.x) { color:#fff; }
     .nav.scrolled .nav-links a { color:#242322; }
     .nav-logo { white-space:nowrap; }
-    @media (max-width:1180px) { .nav .nav-cta-desktop { display:none !important; } }
+    @media (max-width:1320px) { .nav .nav-cta-desktop { display:none !important; } }
     html { scroll-behavior:auto; }
     .page-fade { position:fixed; inset:0; background:#fdfbfa; opacity:0; pointer-events:none; z-index:90; transition:opacity .22s ease; }
     .page-fade.on { opacity:1; }
@@ -493,6 +493,7 @@
     <ul class="nav-links">
       <li><a href="#rescue">Rescue</a></li>
       <li><a href="#cab">Pet cab &amp; delivery</a></li>
+      <li><a href="#missing">Missing pets</a></li>
       <li><a href="#mellissa">Mellissa</a></li>
       <li><a href="#chews">Chews</a></li>
       <li><a href="#grooming">Grooming</a></li>
@@ -510,6 +511,7 @@
     <button type="button" class="mobile-nav-close" onclick="closeNav()">✕ Close</button>
     <a href="#rescue"   onclick="closeNav()">Rescue</a>
     <a href="#cab"      onclick="closeNav()">Pet cab &amp; delivery</a>
+    <a href="#missing"  onclick="closeNav()">Missing pets</a>
     <a href="#mellissa" onclick="closeNav()">Hurricane Mellissa</a>
     <a href="#chews"    onclick="closeNav()">Chews</a>
     <a href="#grooming" onclick="closeNav()">Grooming</a>
@@ -575,6 +577,22 @@
         <a href="#contact" class="service-badge badge-book" data-reason="Book a pet cab ride">Book a ride</a></div>
       <div class="service-card"><div><div class="service-name">Delivery</div><div class="service-desc">Chews, treats and pet supplies brought to your door.</div></div>
         <a href="#contact" class="service-badge badge-book" data-reason="Request a delivery">Request delivery</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSING PETS -->
+<section class="section section-alt" data-bg="#f3f0ec" id="missing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Missing pets</div>
+      <h2 class="section-title">Lost a pet, or seen one? Tell us.</h2>
+      <p class="section-sub">We check each report and contact you before anything is posted here. Your phone number and address are never shown.</p>
+    </div>
+    <div class="products-grid" id="missingList"><p>No missing pets are posted right now.</p></div>
+    <div class="hero-actions" style="margin-top:28px;">
+      <a href="#contact" class="btn btn-green" data-reason="Report a missing pet">Report a missing pet</a>
+      <a href="#contact" class="btn btn-primary" data-reason="I have seen a missing pet">I've seen a missing pet</a>
     </div>
   </div>
 </section>
@@ -917,8 +935,15 @@
             <option>Volunteer</option>
             <option>Donate or sponsor</option>
             <option>Report an animal in need</option>
+            <option>Report a missing pet</option>
+            <option>I have seen a missing pet</option>
             <option>Something else</option>
           </select>
+        </div>
+        <div id="lost" hidden>
+          <div class="form-group"><label class="form-label" for="petName">Pet's name and description</label><input class="form-input" id="petName" type="text" name="pet" /></div>
+          <div class="form-group"><label class="form-label" for="seenWhere">Where was the pet last seen?</label><input class="form-input" id="seenWhere" type="text" name="last_seen_place" /></div>
+          <div class="form-group"><label class="form-label" for="seenWhen">When?</label><input class="form-input" id="seenWhen" type="text" name="last_seen_time" /></div>
         </div>
         <div id="trip" hidden>
           <div class="form-group"><label class="form-label" id="fromLabel" for="f5">Pick-up address</label><input id="f5" class="form-input" type="text" name="pickup" /></div>
@@ -961,6 +986,7 @@
           <li><a href="#help">Adopt</a></li>
           <li><a href="#help">Foster</a></li>
           <li><a href="#cab">Pet cab &amp; delivery</a></li>
+          <li><a href="#missing">Missing pets</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -1019,12 +1045,34 @@
 
   // Buttons pre-select the reason; trip fields show for cab and delivery
   const reason = document.getElementById('reason');
-  function showTrip() { document.getElementById('trip').hidden = !/cab|delivery/i.test(reason.value); }
+  function showTrip() {
+    document.getElementById('trip').hidden = !/cab|delivery/i.test(reason.value);
+    document.getElementById('lost').hidden = !/missing/i.test(reason.value);
+  }
   reason.addEventListener('change', showTrip);
   document.querySelectorAll('[data-reason]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault(); closeNav(); reason.value = a.dataset.reason; showTrip();
     document.getElementById('contact').scrollIntoView();
   }));
+
+  // Missing pet posts come from missing.json
+  fetch('missing.json', { cache: 'no-cache' }).then(r => r.json()).then(pets => {
+    if (!pets.length) return;
+    const list = document.getElementById('missingList');
+    list.textContent = '';
+    pets.forEach(p => {
+      const card = document.createElement('div'); card.className = 'product-card';
+      if (p.photo) {
+        const box = document.createElement('div'); box.className = 'product-img';
+        const img = document.createElement('img'); img.src = p.photo; img.alt = p.name; box.append(img); card.append(box);
+      }
+      const body = document.createElement('div'); body.className = 'product-body';
+      [['product-name', p.name], ['product-desc', p.description], ['product-desc', 'Last seen: ' + p.area + ', ' + p.date]].forEach(([c, t]) => {
+        const el = document.createElement('div'); el.className = c; el.textContent = t; body.append(el);
+      });
+      card.append(body); list.append(card);
+    });
+  }).catch(() => {});
 
   // Sticky nav
   const nav = document.getElementById('nav');

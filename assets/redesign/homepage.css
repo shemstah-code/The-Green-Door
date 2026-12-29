@@ -219,10 +219,10 @@ body{background:var(--gd-paper); color:var(--text);}
 .gd-recovery-photo .d-desc {
   color:#fff!important;opacity:1;line-height:1.55;font-size:1.04rem!important;
 }
-.gd-recovery-rehome {--recovery-photo:url("kitten.webp");--recovery-position:50% 35%;}
-.gd-recovery-vaccinate {--recovery-photo:url("recovery-care.webp");--recovery-position:66% 58%;}
-.gd-recovery-neuter {--recovery-photo:url("puppies.webp");--recovery-position:50% 52%;}
-.gd-recovery-comfort {--recovery-photo:url("puppy-comfort.webp");--recovery-position:50% 53%;}
+.gd-recovery-rehome {--recovery-photo:url("recovery-rehome.webp");--recovery-position:50% 46%;}
+.gd-recovery-vaccinate {--recovery-photo:url("recovery-vaccinate.webp");--recovery-position:58% 62%;}
+.gd-recovery-neuter {--recovery-photo:url("recovery-litter.webp");--recovery-position:50% 98%;}
+.gd-recovery-comfort {--recovery-photo:url("recovery-care.webp");--recovery-position:66% 72%;}
 .disaster-grid .gd-recovery-photo:hover {background:#173b27;border-color:#ffffff59;}
 @media (max-width:1100px) {
   .disaster.donate-panel .disaster-inner {grid-template-columns:1fr;gap:34px;}
@@ -249,10 +249,10 @@ body{background:var(--gd-paper); color:var(--text);}
 .gd-recovery-photo .gd-recovery-copy {
   margin-top:145px;padding:15px 18px 20px;justify-content:flex-start;background:none;
 }
-.gd-recovery-rehome {--recovery-position:50% 42%;}
-.gd-recovery-vaccinate {--recovery-position:66% 72%;}
-.gd-recovery-neuter {--recovery-position:50% 55%;}
-.gd-recovery-comfort {--recovery-position:50% 72%;}
+.gd-recovery-rehome {--recovery-position:50% 46%;}
+.gd-recovery-vaccinate {--recovery-position:58% 62%;}
+.gd-recovery-neuter {--recovery-position:50% 98%;}
+.gd-recovery-comfort {--recovery-position:66% 72%;}
 .disaster-grid .gd-recovery-photo:hover {background:#102b1c;}
 @media(max-width:600px){
   .gd-recovery-photo .gd-recovery-copy{margin-top:140px;padding:16px 18px 20px;}
@@ -260,3 +260,7 @@ body{background:var(--gd-paper); color:var(--text);}
 
 /* Soft, tonal fade across the top of the forest-green recovery panel. */
 .disaster.donate-panel {background:linear-gradient(180deg,#2b553c 0%,#204b32 20%,#153f29 56%,#103d23 100%);}
+
+/* Keep the litter photograph legible without altering the original photo file. */
+.disaster-grid .gd-recovery-neuter::before { filter:saturate(.86) brightness(1.20); }
+@media(max-width:1100px){.gd-recovery-neuter {--recovery-position:50% 82%;}}

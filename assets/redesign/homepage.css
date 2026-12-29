@@ -189,3 +189,48 @@ body{background:var(--gd-paper); color:var(--text);}
 /* AA contrast for normal-sized amber copy and controls. */
 :root{--gd-gold:#a26400;--amber:#a26400;}
 .gd-eyebrow{color:#8d5600;}
+
+
+/* Hurricane Melissa recovery tiles: real project photos as decorative context.
+   The original headings and descriptions remain the accessible text content. */
+.disaster-grid .gd-recovery-photo {
+  display:flex;flex-direction:column;justify-content:flex-end;position:relative;
+  isolation:isolate;overflow:hidden;min-height:252px;padding:0;
+  background:#173b27;border:1px solid #ffffff27;border-radius:14px;
+  box-shadow:0 4px 14px #071b101e;
+}
+.disaster-grid .gd-recovery-photo::before {
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:var(--recovery-photo) var(--recovery-position,center) / cover no-repeat;
+  opacity:.78;filter:saturate(.80) brightness(.96);
+}
+.disaster-grid .gd-recovery-photo::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,#0d2d1d19 0%,#0d2d1d30 32%,#0d2d1d9c 100%);
+}
+.gd-recovery-photo .gd-recovery-copy {
+  padding:22px 18px 20px;margin-top:104px;
+  background:linear-gradient(180deg,#0b2618a8 0%,#0b2618ed 28%,#0b2618fa 100%);
+  flex:1;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.gd-recovery-photo .d-title {
+  color:#fffdf3;font-size:20px;font-weight:700;line-height:1.2;margin-bottom:8px;
+}
+.gd-recovery-photo .d-desc {
+  color:#fff!important;opacity:1;line-height:1.55;font-size:1.04rem!important;
+}
+.gd-recovery-rehome {--recovery-photo:url("kitten.webp");--recovery-position:50% 35%;}
+.gd-recovery-vaccinate {--recovery-photo:url("recovery-care.webp");--recovery-position:66% 58%;}
+.gd-recovery-neuter {--recovery-photo:url("puppies.webp");--recovery-position:50% 52%;}
+.gd-recovery-comfort {--recovery-photo:url("puppy-comfort.webp");--recovery-position:50% 53%;}
+.disaster-grid .gd-recovery-photo:hover {background:#173b27;border-color:#ffffff59;}
+@media (max-width:1100px) {
+  .disaster.donate-panel .disaster-inner {grid-template-columns:1fr;gap:34px;}
+  .disaster.donate-panel .disaster-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .disaster-grid .gd-recovery-photo {min-height:230px;}
+}
+@media (max-width:600px) {
+  .disaster.donate-panel .disaster-grid {grid-template-columns:1fr;}
+  .disaster-grid .gd-recovery-photo {min-height:240px;}
+  .gd-recovery-photo .gd-recovery-copy{margin-top:112px;padding:20px 18px;}
+}

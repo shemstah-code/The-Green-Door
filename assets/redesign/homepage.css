@@ -234,3 +234,26 @@ body{background:var(--gd-paper); color:var(--text);}
   .disaster-grid .gd-recovery-photo {min-height:240px;}
   .gd-recovery-photo .gd-recovery-copy{margin-top:112px;padding:20px 18px;}
 }
+
+/* Give each documentary image its own visible crop before the copy begins.
+   The green fade flows naturally into the card instead of obscuring faces. */
+.disaster-grid .gd-recovery-photo {background:#102b1c;}
+.disaster-grid .gd-recovery-photo::before {
+  inset:0 0 auto;height:174px;opacity:.84;
+  filter:saturate(.86) brightness(1.01);
+}
+.disaster-grid .gd-recovery-photo::after {
+  inset:0 0 auto;height:174px;
+  background:linear-gradient(180deg,#102b1c0a 0%,#102b1c17 45%,#102b1c4d 67%,#102b1c 100%);
+}
+.gd-recovery-photo .gd-recovery-copy {
+  margin-top:145px;padding:15px 18px 20px;justify-content:flex-start;background:none;
+}
+.gd-recovery-rehome {--recovery-position:50% 42%;}
+.gd-recovery-vaccinate {--recovery-position:66% 72%;}
+.gd-recovery-neuter {--recovery-position:50% 55%;}
+.gd-recovery-comfort {--recovery-position:50% 72%;}
+.disaster-grid .gd-recovery-photo:hover {background:#102b1c;}
+@media(max-width:600px){
+  .gd-recovery-photo .gd-recovery-copy{margin-top:140px;padding:16px 18px 20px;}
+}

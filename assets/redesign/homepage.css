@@ -257,3 +257,6 @@ body{background:var(--gd-paper); color:var(--text);}
 @media(max-width:600px){
   .gd-recovery-photo .gd-recovery-copy{margin-top:140px;padding:16px 18px 20px;}
 }
+
+/* Soft, tonal fade across the top of the forest-green recovery panel. */
+.disaster.donate-panel {background:linear-gradient(180deg,#2b553c 0%,#204b32 20%,#153f29 56%,#103d23 100%);}

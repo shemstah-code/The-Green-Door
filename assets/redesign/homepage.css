@@ -333,3 +333,6 @@ body{background:var(--gd-paper); color:var(--text);}
 .gd-way-donate .gd-way-photo::before{filter:brightness(1.015) contrast(.97) saturate(.97) sepia(.025);}
 .gd-way-volunteer .gd-way-photo::before,.gd-way-shop .gd-way-photo::before{filter:brightness(1.10) contrast(.95) saturate(.99) sepia(.04);}
 .gd-way-foster .gd-way-photo::before{filter:brightness(1.035) contrast(.955) saturate(.97) sepia(.04);}
+
+/* Retouched slides already carry a gentle daylight grade. */
+.gd-hero-slide:nth-child(1),.gd-hero-slide:nth-child(2){filter:brightness(1.02) contrast(.99) saturate(.99);}

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'self' https://formspree.io" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Who We Care For · The Green Door Jamaica</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -281,82 +283,7 @@
   </div>
 </section>
 
-<script>
-  const SPECIES_EMOJI = { Dog: '🐕', Cat: '🐈' };
-
-  function statusClass(status) {
-    return 'status-' + status.toLowerCase();
-  }
-
-  function ctaLabel(status) {
-    if (status === 'Available') return 'Enquire about adopting →';
-    if (status === 'Fostered')  return 'Currently fostered';
-    return 'Already adopted';
-  }
-
-  function renderCards(animals) {
-    const grid = document.getElementById('animalGrid');
-    if (!animals.length) {
-      grid.innerHTML = '<p class="no-results">No animals match that filter right now — check back soon.</p>';
-      return;
-    }
-    grid.innerHTML = animals.map(a => {
-      const placeholderClass = a.species === 'Cat' ? 'cat-placeholder' : 'dog-placeholder';
-      const photoContent = a.photo
-        ? `<img src="${a.photo}" alt="${a.name}" />`
-        : `<span class="animal-photo-emoji">${SPECIES_EMOJI[a.species] || '🐾'}</span>`;
-      const ctaClass = a.status === 'Fostered' ? 'fostered' : a.status === 'Adopted' ? 'adopted' : '';
-      return `
-        <div class="animal-card">
-          <div class="animal-photo ${a.photo ? '' : placeholderClass}">
-            ${photoContent}
-            <span class="animal-status ${statusClass(a.status)}">${a.status}</span>
-          </div>
-          <div class="animal-body">
-            <div class="animal-meta">${a.species} · ${a.breed} · ${a.age} · ${a.sex}</div>
-            <div class="animal-name">${a.name}</div>
-            <div class="animal-desc">${a.desc}</div>
-            ${a.tags.length ? `<div class="animal-tags">${a.tags.map(t => `<span class="animal-tag">${t}</span>`).join('')}</div>` : ''}
-            <a href="index.html#contact" class="animal-cta ${ctaClass}">${ctaLabel(a.status)}</a>
-          </div>
-        </div>`;
-    }).join('');
-  }
-
-  let allAnimals = [];
-  let activeFilter = 'all';
-
-  function applyFilter(filter) {
-    activeFilter = filter;
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.filter === filter);
-    });
-    const filtered = allAnimals.filter(a => {
-      if (filter === 'all')       return true;
-      if (filter === 'dog')       return a.species === 'Dog';
-      if (filter === 'cat')       return a.species === 'Cat';
-      if (filter === 'available') return a.status === 'Available';
-      return true;
-    });
-    renderCards(filtered);
-  }
-
-  document.getElementById('filterBar').addEventListener('click', e => {
-    if (e.target.classList.contains('filter-btn')) {
-      applyFilter(e.target.dataset.filter);
-    }
-  });
-
-  fetch('animals.json')
-    .then(r => r.json())
-    .then(data => {
-      allAnimals = data;
-      applyFilter('all');
-    })
-    .catch(() => {
-      document.getElementById('animalGrid').innerHTML =
-        '<p class="no-results">Could not load animals. Please try again later.</p>';
-    });
-</script>
+<script src="assets/security/photo-url.js" defer></script>
+<script src="assets/security/animals.js" defer></script>
 </body>
 </html>
